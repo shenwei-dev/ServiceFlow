@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:serviceflow_p0;MODE=LEGACY;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ''
+    driver-class-name: org.h2.Driver
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 1
+      password: ''
+      timeout: 200ms
+      connect-timeout: 200ms
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+serviceflow:
+  sla:
+    scheduler-enabled: false
+  knowledge:
+    vector-store: inmemory
+    bootstrap-enabled: false
+  ai:
+    enabled: false
+    embedding-provider: hash
+    embedding-dimension: 384
+    answer-generator: extractive

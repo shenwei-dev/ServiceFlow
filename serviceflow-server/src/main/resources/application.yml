@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: serviceflow-server
+  datasource:
+    url: ${SF_DB_URL}
+    username: ${SF_DB_USERNAME}
+    password: ${SF_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+  data:
+    redis:
+      host: ${SF_REDIS_HOST}
+      port: ${SF_REDIS_PORT:6379}
+      password: ${SF_REDIS_PASSWORD}
+      timeout: 1s
+      connect-timeout: 1s
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+flowable:
+  database-schema-update: true
+  async-executor-activate: false
+  process-definition-location-prefix: classpath*:/processes/
+  process-definition-location-suffixes: "**.bpmn20.xml,**.bpmn"
+
+serviceflow:
+  jwt:
+    secret: ${SF_JWT_SECRET}
+    issuer: serviceflow-server
+    expiration-seconds: ${SF_JWT_EXPIRATION_SECONDS:3600}
+  dev-user-password: ${SF_DEV_USER_PASSWORD:}
+  paging:
+    max-page-size: 100
+  sla:
+    scheduler-enabled: ${SF_SLA_SCHEDULER_ENABLED:true}
+    scan-interval-ms: ${SF_SLA_SCAN_INTERVAL_MS:60000}
+  knowledge:
+    vector-store: ${SF_KNOWLEDGE_VECTOR_STORE:pgvector}
+    bootstrap-enabled: ${SF_KNOWLEDGE_BOOTSTRAP_ENABLED:true}
+    chunk-size: ${SF_KNOWLEDGE_CHUNK_SIZE:700}
+    chunk-overlap: ${SF_KNOWLEDGE_CHUNK_OVERLAP:100}
+    default-top-k: ${SF_KNOWLEDGE_DEFAULT_TOP_K:5}
+    min-score: ${SF_KNOWLEDGE_MIN_SCORE:0.12}
+    pgvector:
+      url: ${SF_KNOWLEDGE_DB_URL:}
+      username: ${SF_KNOWLEDGE_DB_USERNAME:}
+      password: ${SF_KNOWLEDGE_DB_PASSWORD:}
+  agent:
+    enabled: ${SF_AGENT_ENABLED:true}
+    max-steps: ${SF_AGENT_MAX_STEPS:6}
+    timeout-seconds: ${SF_AGENT_TIMEOUT_SECONDS:10}
+    candidate-limit: ${SF_AGENT_CANDIDATE_LIMIT:3}
+  # Spring AI OpenAI-compatible models; enabled=false creates no model beans.
+  ai:
+    enabled: ${SF_AI_ENABLED:false}
+    embedding-provider: ${SF_AI_EMBEDDING_PROVIDER:hash}
+    embedding-dimension: ${SF_AI_EMBEDDING_DIMENSION:384}
+    answer-generator: ${SF_AI_ANSWER_GENERATOR:extractive}
+    base-url: ${SF_AI_BASE_URL:}
+    api-key: ${SF_AI_API_KEY:}
+    embedding-model: ${SF_AI_EMBEDDING_MODEL:text-embedding-3-small}
+    chat-model: ${SF_AI_CHAT_MODEL:gpt-4o-mini}
+    timeout-seconds: ${SF_AI_TIMEOUT_SECONDS:20}

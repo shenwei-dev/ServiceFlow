@@ -1,0 +1,23 @@
+package com.serviceflow.workorder;
+
+
+public enum WorkOrderAction {
+    CREATE,
+    CONFIRM,
+    CANCEL,
+    DISPATCH,
+    ACCEPT,
+    REJECT,
+    REASSIGN,
+    START_DIAGNOSIS,
+    REQUEST_PARTS,
+    PARTS_READY,
+    SUBMIT_QUOTE,
+    QUOTE_APPROVED,
+    QUOTE_REJECTED,
+    START_REPAIR,
+    SUBMIT_ACCEPTANCE,
+    ACCEPTANCE_APPROVED,
+    ACCEPTANCE_REJECTED,
+    CLOSE
+}
