@@ -17,10 +17,10 @@ ServiceFlow 是一个智能售后维修工单管理平台，覆盖报修受理�
 
 | 层次 | 技术 |
 |---|---|
+| 前端 | Vue 3.5、TypeScript 5.9、Vite 8 |
 | 后端 | Java 17、Spring Boot 3.5.16、Spring Security、JWT、MyBatis-Plus 3.5.18、Flyway 11 |
 | AI | Spring AI 1.1.8 |
 | 流程与数据 | Flowable 7.2.0、MySQL 8.4、PostgreSQL 17 + pgvector 0.8 |
-| 前端 | Vue 3.5、TypeScript 5.9、Vite 8 |
 | 测试与部署 | JUnit 5、H2、Docker Compose |
 
 ## 目录结构
