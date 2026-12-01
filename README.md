@@ -35,7 +35,6 @@ serviceflow/
     src/test/                          单元与集成测试
   serviceflow-web/             Vue 3 前端
   deploy/docker-compose.yml    MySQL、Redis、pgvector
-  docs/implementation-log.md   分阶段实现记录
 ```
 
 ## 本地运行
