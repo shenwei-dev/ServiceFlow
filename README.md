@@ -1,6 +1,6 @@
 # ServiceFlow
 
-ServiceFlow 是一个企业售后维修与工单协同平台，覆盖报修受理、保修判断、派单、SLA、维修、备件、报价审批、验收、结算和关单。除核心工单流程外，还包含知识库 RAG、AI 辅助、异常调查 Agent、评测中心和运营看板。
+ServiceFlow 是一个智能售后维修工单管理平台，覆盖报修受理、保修判断、派单、SLA、维修、备件、报价审批、验收、结算和关单。除核心工单流程外，还包含知识库 RAG、AI 辅助、异常调查 Agent、评测中心和运营看板。
 
 ## 功能
 
@@ -11,7 +11,6 @@ ServiceFlow 是一个企业售后维修与工单协同平台，覆盖报修受�
 - 知识库：文档入库、切片、向量化、pgvector 检索、引用回答和无依据拒答；支持重新索引、归档和问答日志。
 - AI 辅助：受理建议、工单总结、客户沟通草稿。默认使用确定性规则；启用后通过 Spring AI 调用 OpenAI 兼容模型，失败自动回退，不写业务状态。
 - 异常 Agent：只读查询工单、SLA、候选工程师、备件和知识库，输出结论、建议动作、风险与置信度；最多 6 步、10 秒，必须人工确认。
-- 评测与报表：3 个黄金集、17 条用例，计算分类/优先级准确率、Recall@K、MRR、引用精确率、拒答准确率等；提供运营看板和 AI 质量报表。
 - 前端：登录、看板、工单、异常、AI 受理、知识问答和评测页面，按后端权限动态显示导航。
 
 ## 技术栈
@@ -129,23 +128,6 @@ SF_AI_EMBEDDING_MODEL=text-embedding-3-small
 | GET | `/api/v1/health` | 健康检查 |
 
 所有列表统一返回 `items/page/size/total/totalPages/truncated`；错误响应包含 `code/message/details/traceId/timestamp`。完整接口和权限见各模块 `Controller`。
-
-## 测试
-
-```powershell
-mvn -B -ntp clean test
-```
-
-当前后端共 117 个测试、28 个测试类，覆盖权限、工单状态机、派单并发、SLA、备件、报价审批、RAG、AI 回退、Agent、评测和报表。测试使用 H2 和本地 OpenAI 兼容 stub，不依赖 Docker；真实 MySQL/Redis/pgvector 容器联调也已执行。
-
-```powershell
-cd serviceflow-web
-npm ci
-npm run build
-```
-
-前端构建会先执行 `vue-tsc` 类型检查，再由 Vite 生成生产包。
-
 
 ## 文档
 
